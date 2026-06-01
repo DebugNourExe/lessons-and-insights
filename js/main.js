@@ -1,7 +1,6 @@
 const menuToggle = document.getElementById("menu-toggle");
 const mobileNav = document.getElementById("mobile-nav");
 const mobileNavLinks = mobileNav ? mobileNav.querySelectorAll("a") : [];
-
 // Scroll animation setup
 if (typeof AOS !== "undefined") {
     AOS.init({
@@ -11,13 +10,11 @@ if (typeof AOS !== "undefined") {
         offset: 120
     });
 }
-
 // Mobile navigation state
 function setMenuState(isOpen) {
     if (!menuToggle || !mobileNav) {
         return;
     }
-
     mobileNav.classList.toggle("max-md:hidden", !isOpen);
     mobileNav.classList.toggle("mobile-nav-open", isOpen);
     menuToggle.setAttribute("aria-expanded", String(isOpen));
@@ -25,13 +22,11 @@ function setMenuState(isOpen) {
         ? '<i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>'
         : '<i class="fa-solid fa-bars text-lg" aria-hidden="true"></i>';
 }
-
 if (menuToggle && mobileNav) {
     menuToggle.addEventListener("click", () => {
         const isOpen = mobileNav.classList.contains("max-md:hidden");
         setMenuState(isOpen);
     });
-
     mobileNavLinks.forEach((link) => {
         link.addEventListener("click", () => {
             if (window.innerWidth <= 767) {
@@ -39,14 +34,12 @@ if (menuToggle && mobileNav) {
             }
         });
     });
-
     window.addEventListener("resize", () => {
         if (window.innerWidth >= 768) {
             setMenuState(false);
         }
     });
 }
-
 const navLinks = document.querySelectorAll("#mobile-nav .nav-list a");
 const sections = document.querySelectorAll("#home, #community, #feature, #design, #testimonial, #footer");
 function setActiveLink() {
@@ -66,9 +59,6 @@ function setActiveLink() {
 }
 window.addEventListener("scroll", setActiveLink);
 window.addEventListener("load", setActiveLink);
-
-
-
 const loginBtns = document.querySelectorAll(".js-login-btn");
 loginBtns.forEach((btn) => {
     let isLoggedIn = false;
@@ -82,8 +72,6 @@ loginBtns.forEach((btn) => {
         }, 500);
     });
 });
-
-
 const learnMoreBtns = document.querySelectorAll(".js-learn-more-btn");
 learnMoreBtns.forEach((btn) => {
     let isOpen = false;
@@ -98,10 +86,6 @@ learnMoreBtns.forEach((btn) => {
             : "Learn More";
     });
 });
-
-
-
-
 const counters = document.querySelectorAll(".counter");
 function startCounter(counter) {
     const target = Number(counter.dataset.target);
@@ -132,11 +116,7 @@ const counterObserver = new IntersectionObserver((entries) => {
 counters.forEach((counter) => {
     counterObserver.observe(counter);
 });
-
-
-
 const openCustomersBtn = document.querySelector(".js-open-customers");
-
 if (openCustomersBtn) {
     openCustomersBtn.addEventListener("click", (e) => {
         e.preventDefault();
@@ -152,7 +132,6 @@ if (openCustomersBtn) {
         ]);
     });
 }
-
 const demoBtn = document.querySelector(".js-demo-btn");
 if (demoBtn) {
     demoBtn.addEventListener("click", (e) => {
@@ -167,71 +146,45 @@ if (demoBtn) {
         }, 3000);
     });
 }
-
-
 document.getElementById("year").textContent =
     new Date().getFullYear();
-
-
-
-
-
-
-
-
-
 emailjs.init({
     publicKey: "SEjaoq1tmtQWd8MF3"
 });
 const subscribeForm = document.getElementById("subscribe-form");
 const emailInput = document.getElementById("subscribe_email");
 const subscribeMessage = document.getElementById("subscribe-message");
-
 if (subscribeForm && emailInput && subscribeMessage) {
-
     subscribeForm.addEventListener("submit", function (e) {
-
         e.preventDefault();
-
         const emailValue = emailInput.value.trim();
-
         if (emailValue === "") {
             subscribeMessage.textContent = "Please enter your email";
             subscribeMessage.style.color = "#ff6b6b";
             return;
         }
-
         if (!emailInput.checkValidity()) {
             subscribeMessage.textContent = "Please enter a valid email";
             subscribeMessage.style.color = "#ff6b6b";
             return;
         }
-
        emailjs.send("service_j9gz14o", "template_fs9oft2", {
     name: "New Subscriber",
     email: emailValue,
     message: emailValue,
     title: "New Subscribe"
 }, "SEjaoq1tmtQWd8MF3")
-
         .then(() => {
-
             subscribeMessage.textContent = "Subscribed successfully ✓";
             subscribeMessage.style.color = "#4CAF4F";
-
             emailInput.value = "";
-
         })
-
         .catch((error) => {
     console.log("EmailJS Error:", error);
     console.log("Status:", error.status);
     console.log("Text:", error.text);
-
     subscribeMessage.textContent = "Something went wrong";
     subscribeMessage.style.color = "#ff6b6b";
 });
-
     });
-
 }
